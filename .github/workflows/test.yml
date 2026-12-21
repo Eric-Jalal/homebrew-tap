@@ -1,0 +1,70 @@
+name: test
+
+# Installs every formula on clean macOS and Linux machines, the way a user would, and runs what
+# the formula leaves to the user: for zellijchad, zchad setup and zchad setup --uninstall.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  zellijchad:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Homebrew on the PATH (Linux)
+        if: runner.os == 'Linux'
+        run: echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
+
+      - name: Tap this checkout
+        run: |
+          tap="$(brew --repository)/Library/Taps/eric-jalal/homebrew-tap"
+          mkdir -p "$(dirname "$tap")"
+          ln -s "$GITHUB_WORKSPACE" "$tap"
+          # Homebrew 7 loads formulae only from trusted taps; brew install asks a user once
+          brew trust --tap eric-jalal/tap
+
+      - name: brew audit
+        run: brew audit --strict --formula eric-jalal/tap/zellijchad
+
+      - name: brew install
+        run: brew install --formula eric-jalal/tap/zellijchad
+
+      - name: brew test
+        run: brew test eric-jalal/tap/zellijchad
+
+      - name: zchad setup, then zchad setup --uninstall
+        run: |
+          set -eux
+          # `! grep` would never fail the step: set -e ignores a negated command
+          absent() { if grep -q "$1" "$2"; then echo "still there: $1 in $2"; exit 1; fi; }
+          mkdir -p "$HOME/.claude"
+          touch "$HOME/.zshrc"
+          zellij --version
+          zchad setup --icons plain
+          opt="$(brew --prefix)/opt/zellijchad/libexec"
+          for f in zchad zchad-state claude-resume; do
+            test "$(readlink "$HOME/.local/bin/$f")" = "$opt/bin/$f"
+          done
+          for p in status-bar tab-bar zc-helper; do
+            test "$(readlink "$HOME/.config/zellij/plugins/$p.wasm")" = "$opt/prebuilt/zellij-0.46/$p.wasm"
+          done
+          grep -q '// >>> zellij-claude' "$HOME/.config/zellij/config.kdl"
+          grep -q "$HOME/.local/bin/zchad hook" "$HOME/.claude/settings.json"
+          grep -q 'zellij-claude.zsh' "$HOME/.zshrc"
+          "$HOME/.local/bin/zchad" config
+          zchad setup --uninstall
+          test ! -e "$HOME/.local/bin/zchad"
+          test ! -L "$HOME/.config/zellij/plugins/zc-helper.wasm"
+          absent 'zellij-claude' "$HOME/.config/zellij/config.kdl"
+          absent 'zchad' "$HOME/.claude/settings.json"
+          absent 'zellij-claude' "$HOME/.zshrc"

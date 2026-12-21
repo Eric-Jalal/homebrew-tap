@@ -6,6 +6,8 @@ Homebrew formulae for my projects.
 brew install eric-jalal/tap/<formula>
 ```
 
+Homebrew 7 loads formulae only from taps you trust, so the first install asks whether to trust the formula; answer `y`. `brew trust --tap eric-jalal/tap` trusts the whole tap up front.
+
 | Formula | What it is |
 |---|---|
 | [`zellijchad`](Formula/zellijchad.rb) | [ZellijChad](https://zellijchad.dev): zellij bars that know your branch, your pull request and what every Claude Code session is doing |
