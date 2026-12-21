@@ -30,6 +30,8 @@ jobs:
           tap="$(brew --repository)/Library/Taps/eric-jalal/homebrew-tap"
           mkdir -p "$(dirname "$tap")"
           ln -s "$GITHUB_WORKSPACE" "$tap"
+          # Homebrew 7 loads formulae only from trusted taps; brew install asks a user once
+          brew trust --tap eric-jalal/tap
 
       - name: brew audit
         run: brew audit --strict --formula eric-jalal/tap/zellijchad
