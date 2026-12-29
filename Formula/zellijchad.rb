@@ -1,8 +1,8 @@
 class Zellijchad < Formula
   desc "Zellij bars that know git, GitHub and what your Claude Code agents are doing"
   homepage "https://zellijchad.dev"
-  url "https://github.com/Eric-Jalal/ZellijChad/archive/refs/tags/v0.4.1.tar.gz"
-  sha256 "664a370e065ed2a9f8aa24639779f3969b93d1aa2dc8aa2074563276da879aea"
+  url "https://github.com/Eric-Jalal/ZellijChad/archive/refs/tags/v0.4.2.tar.gz"
+  sha256 "d4335b3f9e9c82741bbfa25de9219700dc756c8fa7c5f55328449b35691c3586"
   license "MIT"
   head "https://github.com/Eric-Jalal/ZellijChad.git", branch: "main"
 
@@ -19,17 +19,17 @@ class Zellijchad < Formula
   # this release, the bars for zellij 0.42 with ZellijChad 0.3.1; `zchad setup` links the ones
   # that fit the zellij it finds.
   resource "status-bar-0.46" do
-    url "https://github.com/Eric-Jalal/ZellijChad/releases/download/v0.4.1/status-bar.wasm"
+    url "https://github.com/Eric-Jalal/ZellijChad/releases/download/v0.4.2/status-bar.wasm"
     sha256 "c437d23ec57b123d258c014f2742abd4b5e3dec81cff3412b23313e84a52b06e"
   end
 
   resource "tab-bar-0.46" do
-    url "https://github.com/Eric-Jalal/ZellijChad/releases/download/v0.4.1/tab-bar.wasm"
+    url "https://github.com/Eric-Jalal/ZellijChad/releases/download/v0.4.2/tab-bar.wasm"
     sha256 "d4c476d0137758b134b86163e8c4b9d9e45a81e679d0396bea11c264742479c7"
   end
 
   resource "zc-helper-0.46" do
-    url "https://github.com/Eric-Jalal/ZellijChad/releases/download/v0.4.1/zc-helper.wasm"
+    url "https://github.com/Eric-Jalal/ZellijChad/releases/download/v0.4.2/zc-helper.wasm"
     sha256 "44d3ecf52494abe2c7848b92f334f660775afe841fd6affd5de8654d40200a99"
   end
 
